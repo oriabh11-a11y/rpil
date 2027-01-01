@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ארפי ישראל - שרת רולפליי ישראלי למיינקראפט</title>
+<meta name="description" content="RPIL, שרת רולפליי ישראלי למיינקראפט Java. עבודות, טלפון, רכבים, משטרה ובית משלכם. כתובת: rpil.playminecraft.online">
+<meta property="og:title" content="ארפי ישראל - שרת רולפליי ישראלי למיינקראפט">
+<meta property="og:description" content="עבודות, טלפון, רכבים, משטרה ובית משלכם. את העיר בונים אתם.">
+<meta property="og:image" content="https://oriabh11-a11y.github.io/rpil/img/share.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a4fb8">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Secular+One&display=swap">
+<style>
+:root{--road:#25282d;--road2:#30343a;--stone:#ebe6dc;--stone2:#dcd5c7;--ink:#1c1f24;--sign:#0a4fb8;--led:#ffb114;--gut:clamp(18px,5vw,72px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--stone);color:var(--ink);font:400 18px/1.6 Rubik,Arial,sans-serif;color-scheme:light}
+h1,h2,h3{font-family:"Secular One",Rubik,Arial,sans-serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}
+img{display:block;width:100%;height:auto}
+.ltr{direction:ltr;unicode-bidi:isolate}
+button,.btn{font:700 18px/1.2 Rubik,Arial,sans-serif;min-height:52px;padding:14px 24px;border:0;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:background .15s}
+:focus-visible{outline:4px solid var(--led);outline-offset:3px}
+
+/* top */
+.hero{background:var(--road);color:#fff;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);min-height:min(700px,92vh)}
+.hero .words{padding:26px var(--gut) 110px;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:22px;font-weight:500;font-size:17px}
+.bar img{width:58px;height:58px}
+.bar a{text-decoration:none;padding:10px 0}.bar a:hover{text-decoration:underline;text-underline-offset:6px}
+.mid{margin:auto 0;padding-top:34px}
+.sign{display:inline-block;text-align:center;background:var(--sign);border:5px solid #fff;border-radius:14px;padding:18px 34px 16px;box-shadow:0 0 0 5px var(--sign);margin:5px}
+.sign h1{font-size:clamp(46px,6.4vw,92px);white-space:nowrap}
+.sign span{display:block;font:500 clamp(16px,1.5vw,21px)/1.3 Rubik,Arial,sans-serif;margin-top:6px}
+.lead{font-size:clamp(19px,1.7vw,23px);max-width:29em;margin:28px 0 26px}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+#copy{background:#fff;color:var(--ink);font-size:clamp(17px,1.5vw,20px)}#copy:hover{background:var(--stone2)}
+.yellow{background:var(--led);color:#1d1300}.yellow:hover{background:#ffc64f}
+.hero .pic{position:relative;overflow:hidden}
+.hero .pic img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 78%}
+
+/* the bus stop board */
+#vote{margin:-74px var(--gut) 0;position:relative}
+.board{background:#0e0f11;border-radius:16px;padding:clamp(18px,2.6vw,36px);color:var(--led);box-shadow:0 0 0 7px #44494f,0 24px 50px #0006}
+.board h2{color:#fff;font-size:clamp(25px,2.7vw,36px)}
+.top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 24px;margin-bottom:16px}
+#when{font-size:16px;color:#c9c4b8}
+canvas{display:block;width:100%;height:clamp(118px,17vw,210px)}
+.line{display:grid;grid-template-columns:1fr auto auto;gap:14px 26px;align-items:center;border-top:2px solid #2c2f34;padding-top:16px;margin-top:16px;font-size:clamp(18px,1.8vw,23px);font-weight:500}
+.line b{font-size:clamp(24px,2.4vw,32px);font-weight:700;font-variant-numeric:tabular-nums}
+.line .btn{min-width:132px}
+.gift{color:#e9e4d9;margin-top:20px;font-size:17px;max-width:48em}
+
+/* what is there */
+section.wrap{padding:clamp(64px,8vw,118px) var(--gut) 0}
+section h2{font-size:clamp(33px,4vw,54px)}
+.life{display:grid;grid-template-columns:repeat(6,1fr);gap:38px 26px;margin-top:38px}
+.life article{grid-column:span 2}.life article:nth-child(1),.life article:nth-child(2){grid-column:span 3}
+.life img{border-radius:10px;aspect-ratio:4/3;object-fit:cover}.life article:nth-child(-n+2) img{aspect-ratio:16/10}
+.life h3{font-size:26px;margin:15px 0 4px}
+.life p{max-width:34em}
+
+.build{margin-top:clamp(64px,8vw,118px);background:var(--sign);color:#fff;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.build div{padding:clamp(40px,6vw,90px) var(--gut)}.build p{margin-top:16px;font-size:20px;max-width:30em}
+.build small{display:block;margin-top:18px;font-size:16px;opacity:.9}
+.build img{height:100%;min-height:380px;object-fit:cover}
+
+.join ol{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:n;border-top:6px dashed #fff;background:var(--road);color:#fff;border-radius:12px;overflow:hidden}
+.join li{counter-increment:n;padding:30px 28px 34px}
+.join li::before{content:counter(n);font:400 50px/1 "Secular One";color:var(--led);display:block;margin-bottom:12px}
+.join h3{font-size:24px;margin-bottom:6px}
+.note{margin-top:20px;max-width:44em}
+
+footer{margin-top:clamp(64px,8vw,118px);background:var(--road);color:#fff;padding:44px var(--gut);display:flex;flex-wrap:wrap;gap:22px 40px;align-items:center;justify-content:space-between}
+footer p{font-size:16px;max-width:40em;color:#dcd8cf}
+.discord{background:#fff;color:var(--ink)}.discord:hover{background:var(--stone2)}
+
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr;min-height:0}.hero .words{padding-bottom:34px}.mid{padding-top:26px}.hero .pic{height:74vw;max-height:440px}
+ .bar{gap:16px}.bar img{width:48px;height:48px}
+ #vote{margin-top:-46px}
+ .line{grid-template-columns:1fr auto}.line .btn{grid-column:1/-1}
+ .life{grid-template-columns:1fr}.life article,.life article:nth-child(-n+2){grid-column:auto}
+ .build,.join ol{grid-template-columns:1fr}.build img{min-height:0;aspect-ratio:4/3}
+ .sign{padding:14px 24px 12px}.go>*{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="words">
+    <nav class="bar" aria-label="ראשי"><img src="img/logo.webp" alt="RPIL" width="58" height="58"><a href="#vote">הצבעה</a><a href="#join">איך נכנסים</a><a href="https://discord.gg/mnJ72ptRN">דיסקורד</a></nav>
+    <div class="mid">
+      <div class="sign"><h1>ארפי ישראל</h1><span class="ltr">RPIL Israel Roleplay</span></div>
+      <p class="lead">שרת רולפליי ישראלי למיינקראפט. בוחרים עבודה, מרוויחים כסף, קונים רכב ומרהטים בית. או מסתבכים עם המשטרה.</p>
+      <div class="go"><button id="copy" type="button"><span class="ltr" id="ip">rpil.playminecraft.online</span></button><a class="btn yellow" href="#vote">מצביעים לשרת</a></div>
+    </div>
+  </div>
+  <div class="pic"><img src="img/hero.webp" alt="שלושה שחקנים עומדים בתחילת רחוב עם בניינים ועצים" width="1080" height="1350"></div>
+</header>
+
+<main>
+<div id="vote">
+  <div class="board">
+    <div class="top"><h2>הצבעות לשרת בסך הכל</h2><span id="when" role="status">טוען את המספרים...</span></div>
+    <canvas id="led" role="img" aria-label="טוען"></canvas>
+    <div class="line"><span class="ltr" style="text-align:right">Minecraft-MP.com</span><b id="mp">-</b><a class="btn yellow" href="https://minecraft-mp.com/server/369161/vote/" target="_blank" rel="noopener">להצביע</a></div>
+    <div class="line"><span class="ltr" style="text-align:right">MinecraftServers.org</span><b id="ms">-</b><a class="btn yellow" href="https://minecraftservers.org/vote/698517" target="_blank" rel="noopener">להצביע</a></div>
+    <p class="gift">על כל הצבעה מקבלים 1,000₪ בתוך המשחק. רושמים באתר ההצבעה את השם המדויק שלכם במיינקראפט, והכסף מחכה לכם גם אם אתם לא מחוברים.</p>
+  </div>
+</div>
+
+<section class="wrap">
+  <h2>החיים בשרת</h2>
+  <div class="life">
+    <article><img src="img/shop.webp" alt="מוכרת מאחורי דלפק בסופר" loading="lazy" width="900" height="750"><h3>70 עבודות</h3><p>בוחרים מקצוע, מתחילים משמרת ומקבלים משכורת. מי שמתחיל עבודה מקבל גם טלפון במתנה.</p></article>
+    <article><img src="img/cars.webp" alt="מכונית ספורט צהובה ברחוב" loading="lazy" width="1080" height="675"><h3>רכבים</h3><p>מכוניות לקנייה, וגם רכבי עבודה שרק מי שעובד במקצוע נוהג בהם: אוטובוס, אמבולנס, כבאית ועוד.</p></article>
+    <article><img src="img/jail.webp" alt="דמות מאחורי הסורגים בכלא" loading="lazy" width="900" height="750"><h3>משטרה וכלא</h3><p>אפשר לפרוץ ולגנוב. אפשר גם להיתפס.</p></article>
+    <article><img src="img/home.webp" alt="סלון עם ספה, טלוויזיה ומקרר" loading="lazy" width="900" height="750"><h3>בית משלכם</h3><p>מקרר שנפתח, טלוויזיה, ספה ומחשב. מסדרים איך שרוצים.</p></article>
+    <article><img src="img/stream.webp" alt="דמות יושבת מול מחשב" loading="lazy" width="900" height="750"><h3>טלפון ויוטיוב</h3><p>הודעות, שיחות, העברת כסף, ואפילו ערוץ יוטיוב בתוך המשחק.</p></article>
+  </div>
+</section>
+
+<section class="build"><div><h2>את העיר בונים אתם</h2><p>אין פה עיר מוכנה. השחקנים מתחילים מדשא, סוללים כבישים ובונים את הרחובות בעצמם. מי שנכנס עכשיו הוא מהראשונים.</p><small>הרחוב שבתמונות נבנה בשביל הסרטונים של השרת.</small></div><img src="img/road.webp" alt="כביש שנסלל בין בניינים ועצים" loading="lazy" width="900" height="750"></section>
+
+<section class="wrap join" id="join">
+  <h2>איך נכנסים</h2>
+  <ol>
+    <li><h3>פותחים מיינקראפט</h3><p>צריך את גרסת Java, מספר <span class="ltr">1.21.11</span>.</p></li>
+    <li><h3>מוסיפים את השרת</h3><p>הכתובת: <span class="ltr"><b>rpil.playminecraft.online</b></span></p></li>
+    <li><h3>מאשרים את החבילה</h3><p>המשחק ישאל אם להוריד חבילת משאבים. בלעדיה הטלפון והתפריטים לא נראים נכון.</p></li>
+  </ol>
+  <p class="note">לא צריך מודים. מי שרוצה לדבר בקול עם שחקנים אחרים מוסיף את המוד Simple Voice Chat.</p>
+</section>
+</main>
+
+<footer><p>ארפי ישראל (RPIL). האתר והפלאגין של השרת נבנו בעזרת AI. השרת אינו מוצר רשמי של Minecraft, ואינו קשור ל-Mojang או ל-Microsoft.</p><a class="btn discord" href="https://discord.gg/mnJ72ptRN">לדיסקורד של השרת</a></footer>
+
+<script>
+const $=i=>document.getElementById(i), IP='rpil.playminecraft.online';
+$('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(IP)}catch{ok=false;const r=document.createRange();r.selectNodeContents($('ip'));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+  if(ok){$('ip').textContent='הכתובת הועתקה';setTimeout(()=>$('ip').textContent=IP,1800)}};
+
+// the board: every digit is 5x7 lamps
+const F={0:'0e11131519110e',1:'040c040404040e',2:'0e11010204081f',3:'1f02040201110e',4:'02060a121f0202',5:'1f101e0101110e',6:'0608101e11110e',7:'1f010204080808',8:'0e11110e11110e',9:'0e11110f01020c','-':'0000000e000000',',':'00000000060408'};
+const cv=$('led'),cx=cv.getContext('2d');let shown='-';
+function draw(){const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;cv.width=w*d;cv.height=h*d;cx.scale(d,d);
+  const len=shown.length*6-1,p=Math.min(h/9,w/(len+4)),rows=Math.floor(h/p+.01),top=(h-rows*p)/2,y0=(rows-7)>>1,cols=Math.floor(w/p),off=(w-cols*p)/2,lit=new Set();let x0=Math.floor((cols-len)/2);
+  [...shown].forEach((c,n)=>{for(let y=0;y<7;y++){const b=parseInt(F[c].substr(y*2,2),16);for(let x=0;x<5;x++)if(b>>(4-x)&1)lit.add((x0+n*6+x)+','+(y+y0))}});
+  for(const on of[false,true]){cx.fillStyle=on?'#ffb114':'#231f17';cx.shadowColor='#ff9500';cx.shadowBlur=on?p*.7*d:0;cx.beginPath();
+    for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)if(lit.has(x+','+y)===on){const X=off+(x+.5)*p,Y=top+(y+.5)*p;cx.moveTo(X+p*.38,Y);cx.arc(X,Y,p*.38,0,7)}cx.fill()}}
+new ResizeObserver(draw).observe(cv);draw();
+let total=null,timer;
+function show(n){clearInterval(timer);cv.setAttribute('aria-label',n+' הצבעות בסך הכל');const from=total??0;total=n;const set=v=>{shown=String(v);draw()};
+  if(from===n||matchMedia('(prefers-reduced-motion: reduce)').matches||document.hidden)return set(n);let i=0;timer=setInterval(()=>{i++;set(Math.round(from+(n-from)*Math.min(1,i/20)));if(i>=20)clearInterval(timer)},45)}
+let updated=null;
+function ago(){if(!updated)return;const m=Math.max(0,Math.round((Date.now()-updated)/6e4));$('when').textContent=m<1?'נבדק ממש עכשיו':m===1?'נבדק לפני דקה':m<60?`נבדק לפני ${m} דקות`:m<120?'נבדק לפני שעה':m<2880?`נבדק לפני ${Math.round(m/60)} שעות`:`נבדק לפני ${Math.round(m/1440)} ימים`}
+async function load(){try{const r=await fetch('https://raw.githubusercontent.com/oriabh11-a11y/rpil/data/votes.json?t='+Math.floor(Date.now()/3e4),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(updated&&Date.parse(j.updated)<updated)return;updated=Date.parse(j.updated);if(j.total!==total)show(j.total);for(const k of['mp','ms'])$(k).textContent=j.sites[k].all.toLocaleString('en-US');ago()}
+  catch{if(!updated)$('when').textContent='לא הצלחנו לטעון את המספרים. מנסים שוב.'}}
+load();setInterval(load,30000);setInterval(ago,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+</script>
+</body>
+</html>
